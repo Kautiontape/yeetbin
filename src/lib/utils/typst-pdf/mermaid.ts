@@ -2,15 +2,21 @@
 // the screen renderer uses. We theme it light so it composes with the PDF's
 // white page background.
 
-let initialized = false;
-let mermaidLib: typeof import('mermaid').default | null = null;
+let pdfMermaid: ReturnType<typeof import('mermaid').createMermaid> | null = null;
 
 async function getMermaid() {
-	if (mermaidLib && initialized) return mermaidLib;
-	mermaidLib = (await import('mermaid')).default;
-	mermaidLib.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'strict' });
-	initialized = true;
-	return mermaidLib;
+	if (pdfMermaid) return pdfMermaid;
+	// Its own instance, so the on-screen renderer's initialize() calls can't change it.
+	const instance = (await import('mermaid')).createMermaid();
+	instance.initialize({
+		startOnLoad: false,
+		theme: 'classic',
+		securityLevel: 'strict',
+		// Typst can't resolve CSS variables: shapes come out black and lines vanish.
+		output: { cssVariables: false }
+	});
+	pdfMermaid = instance;
+	return instance;
 }
 
 export async function renderMermaidToSvg(id: string, source: string): Promise<string> {
