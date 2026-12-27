@@ -17,7 +17,11 @@
 		"onlyBuiltDependencies": [
 			"better-sqlite3",
 			"esbuild"
-		]
+		],
+		"overrides": {
+			"@vscode/markdown-it-katex>katex": "^0.19.0",
+			"@esbuild-kit/core-utils>esbuild": "^0.25.0"
+		}
 	},
 	"dependencies": {
 		"@codemirror/commands": "^6.10.3",
