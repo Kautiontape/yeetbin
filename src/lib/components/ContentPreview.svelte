@@ -54,7 +54,7 @@
 		if (!uncached.length) return;
 
 		const mermaid = (await import('mermaid')).default;
-		const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'default';
+		const currentTheme = document.documentElement.classList.contains('dark') ? 'classic-dark' : 'classic';
 		mermaid.initialize({ startOnLoad: false, theme: currentTheme, suppressErrorRendering: true });
 
 		for (const el of uncached) {

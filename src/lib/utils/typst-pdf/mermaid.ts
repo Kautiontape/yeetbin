@@ -10,7 +10,7 @@ async function getMermaid() {
 	const instance = (await import('mermaid')).createMermaid();
 	instance.initialize({
 		startOnLoad: false,
-		theme: 'default',
+		theme: 'classic',
 		securityLevel: 'strict',
 		// Typst can't resolve CSS variables: shapes come out black and lines vanish.
 		output: { cssVariables: false }
