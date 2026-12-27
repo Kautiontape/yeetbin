@@ -13,6 +13,7 @@
 		"db:migrate": "drizzle-kit migrate"
 	},
 	"type": "module",
+	"packageManager": "pnpm@9.15.9",
 	"pnpm": {
 		"onlyBuiltDependencies": [
 			"better-sqlite3",

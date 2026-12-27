@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>Kautiontape/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "pnpm 10+ moves settings out of package.json; 11+ ignores our overrides there and brings back vulnerable versions. The Dockerfile pins the same version. Lift after moving them to pnpm-workspace.yaml",
+      "matchPackageNames": ["pnpm"],
+      "allowedVersions": "<10"
+    }
   ]
 }
